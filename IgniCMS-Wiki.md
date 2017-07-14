@@ -5,7 +5,7 @@
 # Features info
 * <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#image-styles-rebuilding">Image styles rebuilding</a>
 * <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#resetting-passwords">Resetting passwords</a>
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#localization>Localization</a>
+* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#localization">Localization</a>
 * <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#change-company-logo">Change company logo<a/>
 * <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#brute-force-protection">Brute force protection<a/>
 
