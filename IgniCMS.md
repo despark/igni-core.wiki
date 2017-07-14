@@ -5,7 +5,7 @@
 # 2. Image styles rebuilding
 * How to
 # 3. Resetting passwords
-* <a href="https://github.com/despark/igni-core/wiki#reseting-passwords-how-to">How to</a>
+* <a href="https://github.com/despark/igni-core/wiki/IgniCMS#reseting-passwords-how-to">How to</a>
 
 ***
 
