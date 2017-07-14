@@ -1,11 +1,11 @@
 # 1. Commands
-* Create new resource
-* Create Pages resource
-* Create Contacts resource
+* <a href="https://github.com/despark/igni-core/wiki/IgniCMS#create-new-resource">Create new resource</a>
+* <a href="https://github.com/despark/igni-core/wiki/IgniCMS#create-pages-resource">Create Pages resource</a>
+* <a href="https://github.com/despark/igni-core/wiki/IgniCMS#create-contacts-page-resource">Create Contacts resource</a>
 # 2. Image styles rebuilding
-* How to
+* <a href="https://github.com/despark/igni-core/wiki/IgniCMS#how-to">How to</a>
 # 3. Resetting passwords
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS#reseting-passwords-how-to">How to</a>
+* <a href="https://github.com/despark/igni-core/wiki/IgniCMS#how-to-1">How to</a>
 
 ***
 
@@ -36,7 +36,7 @@ You can rebuild image styles using `php artisan igni:images:rebuild` . If you wa
 You can exclude some resources with `--without=*`
 
 # Resetting passwords
-## <span id="reseting-passwords-how-to">How to</span>
+## How to
 In order to use the reset password function, you must fill up the MAIL and APP settings in your `.env` file or modify your default ones in `config/app.php` and `config/mail.php`.
 
 ```
