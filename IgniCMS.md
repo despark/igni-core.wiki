@@ -5,7 +5,7 @@
 # 2. Image styles rebuilding
 * How to
 # 3. Resetting passwords
-* How to
+* <a href="https://github.com/despark/igni-core/wiki#reseting-passwords-how-to">How to</a>
 
 ***
 
@@ -36,7 +36,7 @@ You can rebuild image styles using `php artisan igni:images:rebuild` . If you wa
 You can exclude some resources with `--without=*`
 
 # Resetting passwords
-## How to
+## <span id="reseting-passwords-how-to">How to</span>
 In order to use the reset password function, you must fill up the MAIL and APP settings in your `.env` file or modify your default ones in `config/app.php` and `config/mail.php`.
 
 ```
