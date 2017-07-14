@@ -1,11 +1,11 @@
 # 1. Commands
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS#create-new-resource">Create new resource</a>
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS#create-pages-resource">Create Pages resource</a>
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS#create-contacts-page-resource">Create Contacts resource</a>
+* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#create-new-resource">Create new resource</a>
+* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#create-pages-resource">Create Pages resource</a>
+* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#create-contacts-page-resource">Create Contacts resource</a>
 # 2. Image styles rebuilding
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS#how-to">How to</a>
+* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#how-to">How to</a>
 # 3. Resetting passwords
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS#how-to-1">How to</a>
+* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#how-to-1">How to</a>
 
 ***
 
