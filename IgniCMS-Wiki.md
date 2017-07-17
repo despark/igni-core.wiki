@@ -1,13 +1,13 @@
 # Commands
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#create-new-resource">Create new resource</a>
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#create-pages-resource">Create Pages resource</a>
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#create-contacts-page-resource">Create Contacts resource</a>
+* [Create new resource](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#create-new-resource)
+* [Create Pages resource](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#create-pages-resource)
+* [Create Contacts resource](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#create-contacts-page-resource)
 # Features info
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#image-styles-rebuilding">Image styles rebuilding</a>
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#resetting-passwords">Resetting passwords</a>
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#localization">Localization</a>
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#change-company-logo">Change company logo<a/>
-* <a href="https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#brute-force-protection">Brute force protection<a/>
+* [Image styles rebuilding](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#image-styles-rebuilding)
+* [Resetting passwords](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#resetting-passwords)
+* [Localization](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#localization)
+* [Change company logo](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#change-company-logo)
+* [Brute force protection](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#brute-force-protection)
 
 ***
 
@@ -30,7 +30,7 @@ Use the command `php artisan igni:make:pages` to create all necessary files for 
     php artisan igni:make:pages
   ```
 ## Create Contacts page resource
-If you want a command for creating a Contacts page resource, you should add our extension to IgniCMS. You can find full information about it <a href="https://github.com/despark/igni-contact-us">here</a>.
+If you want a command for creating a Contacts page resource, you should add our extension to IgniCMS. You can find full information about it [here](https://github.com/despark/igni-contact-us).
 
 # Features info
 ## Image styles rebuilding
@@ -54,181 +54,11 @@ In order to use the reset password function, you must fill up the MAIL and APP s
     MAIL_FROM_NAME=IgniCMS
 ```
 By modifying your APP_URL, the email sent to the user will be working as expecred!
-If you want to change your email's template, you can find out how at <a href="https://laravel.com/docs/5.4/mail#customizing-the-components">Laravel's website</a>.
+If you want to change your email's template, you can find out how at [Laravel's website](https://laravel.com/docs/5.4/mail#customizing-the-components).
 
 ## Localization
-IgniCMS comes out of the box with localization. Here is how to set it up:
+IgniCMS comes out of the box with localization. You can find full information about it [here](https://github.com/despark/laravel-db-i18n).
 
-**Example**
-> config/ignicms.php
-```php
-   ...
-    'languages' => [
-        // Add languages that you will use in your app.
-        [
-            'locale' => 'en',
-            'name' => 'English',
-        ],
-        [
-            'locale' => 'de',
-            'name' => 'Deutsche',
-        ],
-        [
-            'locale' => 'fr',
-            'name' => 'Français',
-        ],
-    ],
-   ...
-  ```
-> database/migrations/create_articles_table.php
-
-  ```php
-   ...
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */    
-    public function up()
-    {
-        Schema::create('articles', function (Blueprint $table) {
-            $table->increments('id');
-            $table->string('url');
-            $table->timestamps();
-        });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('articles');
-    }
-   ...
-  ```
-> database/migrations/create_articles_i18n_table.php
-
-  ```php
-   ...
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */    
-    public function up()
-    {
-        Schema::create('articles_i18n', function (Blueprint $table) {
-            $table->increments('id');
-            $table->unsignedInteger('parent_id');
-            $table->string('locale');
-            $table->string('title');
-            $table->text('content')->nullable();
-            $table->timestamps();
-
-            $table->foreign('parent_id')
-                   ->references('id')
-                   ->on('articles')
-                   ->onDelete('cascade')
-                   ->onUpdate('cascade');
-        });
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-        Schema::dropIfExists('articles_i18n');
-    }
-   ...
-  ```
-> App\Models\Article.php
-
-  ```php
-   ...    
-    use Despark\Cms\Models\AdminModel;
-    use Despark\LaravelDbLocalization\Contracts\Translatable;
-    use Despark\LaravelDbLocalization\Traits\HasTranslation;
-
-    class Article extends AdminModel implements Translatable
-    {
-        use HasTranslation;
-
-        protected $table = 'articles';
-
-        protected $translatable = [
-            'title',
-            'content',
-        ];
-
-        protected $fillable = [
-            'title',
-            'content',
-            'url',
-        ];
-
-        protected $rules = [
-            'title' => 'required',
-            'content' => 'required',
-            'url' => 'required',
-        ];
-
-        protected $identifier = 'articles';
-     }
-   ...
-  ```
-
-> App\Http\Controllers\Admin\ArticlesController.php
-
-   ```php
-   ...    
-    use Despark\Cms\Http\Controllers\AdminController;
-
-    class ArticlesController extends AdminController
-    {
-    }
-   ...
-  ```
-> config\entities\articles.php
-```php
-   return [
-        'name' => 'Articles',
-        'description' => 'Articles resource',
-        'model' => App\Models\Article::class,
-        'controller' => App\Http\Controllers\Admin\ArticlesController::class,
-        'adminColumns' => [
-            'title' => 'translation.title',
-            'created at' => 'created_at',
-        ],
-        'actions' => ['edit', 'create', 'destroy'],
-        'adminFormFields' => [
-            'title' => [
-                'type' => 'text',
-                'label' => 'Title',
-            ],
-            'content' => [
-                'type' => 'textarea',
-                'label' => 'Content',
-            ],
-            'url' => [
-                'type' => 'text',
-                'label' => 'Url',
-            ],
-        ],
-        'adminMenu' => [
-            'articles' => [
-                'name' => 'Articles',
-                'iconClass' => 'fa-newspaper-o',
-                'link' => 'articles.index',
-            ],
-        ],
-    ];
-  ```
 
 ## Change company logo
 You can change the company logo from `config/ignicms.php`.
