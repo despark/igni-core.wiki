@@ -4,6 +4,7 @@
 * [Create Contacts resource](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#create-contacts-page-resource)
 # Features info
 * [Image styles rebuilding](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#image-styles-rebuilding)
+* [Getting your uploaded images](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#getting-your-uploaded-images)
 * [Resetting passwords](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#resetting-passwords)
 * [Localization](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#localization)
 * [Change company logo](https://github.com/despark/igni-core/wiki/IgniCMS-Wiki#change-company-logo)
@@ -37,6 +38,36 @@ If you want a command for creating a Contacts page resource, you should add our 
 You can rebuild image styles using `php artisan igni:images:rebuild` . If you want you can specify which resources to rebuil with `--resources=*` switch.
 You can exclude some resources with `--without=*`
 
+## Getting your uploaded images
+You can get all images for a given resoruce with the following function:
+```
+    $image = $model->getImages('image')->first()
+```
+where ```image``` is the id field given in the resource config file.
+To display the images in your view you can use the following function:
+```
+    {!! $image->toHtml('normal') !!}
+```
+where ```normal``` is the given image type in the resource config file.
+Example resource config file:
+```
+'image_fields' => [
+        'image' => [
+            'thumbnails' => [
+                'admin' => [
+                    'width' => 150,
+                    'height' => null,
+                    'type' => 'resize',
+                ],
+                'normal' => [
+                    'width' => 600,
+                    'height' => 368,
+                    'type' => 'resize',
+                ],
+            ],
+        ],
+    ],
+```
 ## Resetting passwords
 In order to use the reset password function, you must fill up the MAIL and APP settings in your `.env` file or modify your default ones in `config/app.php` and `config/mail.php`.
 
